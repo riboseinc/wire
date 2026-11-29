@@ -69,3 +69,9 @@ sites:
     type: project
     # No news surface yet — the site is a brochure (Astro 7.3, no blog
     # collection). Add news_path/newsml when the spoke starts emitting.
+  - id: kaleidl-org
+    name: Kaleidl
+    url: https://www.kaleidl.org
+    type: project
+    # No news surface yet — the site is a brochure (Astro 7.3, no blog
+    # collection). Add news_path/newsml when the spoke starts emitting.
