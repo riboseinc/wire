@@ -12,8 +12,8 @@ sites:
     url: https://www.metanorma.org
     type: project
     news_path: /blog/
-    # Static NewsML-G2 spoke feed (TODO.import-network/03); the hub pulls
-    # this index and imports full articles at build time.
+    # Static NewsML-G2 spoke feed; the hub pulls this index and imports
+    # full articles at build time.
     newsml: https://www.metanorma.org/news-data/newsml.xml
   - id: primmel
     name: Primmel
@@ -30,58 +30,49 @@ sites:
     url: https://lutaml.github.io
     type: project
     news_path: /blog/
+    newsml: https://lutaml.github.io/news-data/newsml.xml
   - id: pubid-com
     name: PubID
     url: https://www.pubid.com
     type: project
     news_path: /blog/
-    # Static NewsML-G2 spoke feed (TODO.import-network/03); the hub pulls
-    # this index and imports full articles at build time.
     newsml: https://www.pubid.com/news-data/newsml.xml
   - id: leptris-org
     name: Leptris
     url: https://www.leptris.org
     type: project
     news_path: /blog/
-    # Static NewsML-G2 spoke feed; the hub pulls this index and imports
-    # full articles at build time.
     newsml: https://www.leptris.org/news-data/newsml.xml
   - id: konneal-org
     name: Konneal
     url: https://www.konneal.org
     type: product
     news_path: /blog/
-    # Static NewsML-G2 spoke feed (@riboseinc/newsml-spoke); posts land
-    # under src/content/news/ on konneal/konneal.github.io.
     newsml: https://www.konneal.org/news-data/newsml.xml
   - id: fontist-org
     name: Fontist
     url: https://www.fontist.org
     type: product
     news_path: /blog/
-    # Static NewsML-G2 spoke feed (newsmlg2 CLI emission on
-    # fontist/fontist.github.io); the hub pulls this index and imports
-    # full articles at build time.
     newsml: https://www.fontist.org/news-data/newsml.xml
   - id: rhoella-org
     name: Rhoella
     url: https://www.rhoella.org
     type: project
-    # No news surface yet — the site is a brochure (Astro 7.3, no blog
-    # collection). Add news_path/newsml when the spoke starts emitting.
+    news_path: /blog/
+    newsml: https://www.rhoella.org/news-data/newsml.xml
   - id: kaleidl-org
     name: Kaleidl
     url: https://www.kaleidl.org
     type: project
-    # No news surface yet — the site is a brochure (Astro 7.3, no blog
-    # collection). Add news_path/newsml when the spoke starts emitting.
+    news_path: /blog/
+    newsml: https://www.kaleidl.org/news-data/newsml.xml
   - id: ceradoc-org
     name: Ceradoc
     url: https://www.ceradoc.org
     type: project
-    # Site carries a blog; no NewsML-G2 emission yet. Add newsml when
-    # the spoke starts emitting.
     news_path: /blog/
+    newsml: https://www.ceradoc.org/news-data/newsml.xml
   - id: conormis-org
     name: Conormis
     url: https://www.conormis.com
@@ -90,23 +81,155 @@ sites:
     name: Logifos
     url: https://www.logifos.org
     type: project
+    news_path: /blog/
+    newsml: https://www.logifos.org/news-data/newsml.xml
   - id: chemomer-org
     name: Chemomer
     url: https://www.chemomer.org
     type: project
+    news_path: /blog/
+    newsml: https://www.chemomer.org/news-data/newsml.xml
   - id: etassia-org
     name: Etassia
     url: https://www.etassia.org
     type: project
+    news_path: /blog/
+    newsml: https://www.etassia.org/news-data/newsml.xml
   - id: serialbench-org
     name: Serialbench
     url: https://www.serialbench.org
     type: project
+    news_path: /blog/
+    newsml: https://www.serialbench.org/news-data/newsml.xml
   - id: engyon-org
     name: Engyon
     url: https://www.engyon.org
     type: project
+    news_path: /blog/
+    newsml: https://www.engyon.org/news-data/newsml.xml
   - id: asciichem-org
     name: AsciiChem
     url: https://www.asciichem.org
     type: project
+    news_path: /blog/
+    newsml: https://www.asciichem.org/news-data/newsml.xml
+  - id: glossarist-org
+    name: Glossarist
+    url: https://www.glossarist.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.glossarist.org/news-data/newsml.xml
+  - id: plurimath-org
+    name: Plurimath
+    url: https://www.plurimath.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.plurimath.org/news-data/newsml.xml
+  - id: tebako-org
+    name: Tebako
+    url: https://www.tebako.org
+    type: product
+    news_path: /blog/
+    newsml: https://www.tebako.org/news-data/newsml.xml
+  - id: limnifs-org
+    name: Limnifs
+    url: https://www.limnifs.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.limnifs.org/news-data/newsml.xml
+  - id: rnpgp-org
+    name: RNP
+    url: https://www.rnpgp.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.rnpgp.org/news-data/newsml.xml
+  - id: confium-org
+    name: Confium
+    url: https://www.confium.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.confium.org/news-data/newsml.xml
+  - id: claricle-org
+    name: Claricle
+    url: https://www.claricle.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.claricle.org/news-data/newsml.xml
+  - id: interscript-org
+    name: Interscript
+    url: https://www.interscript.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.interscript.org/news-data/newsml.xml
+  - id: relaton-org
+    name: Relaton
+    url: https://www.relaton.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.relaton.org/news-data/newsml.xml
+  - id: secryst-org
+    name: Secryst
+    url: https://www.secryst.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.secryst.org/news-data/newsml.xml
+  - id: atmospheris-org
+    name: Atmospheris
+    url: https://www.atmospheris.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.atmospheris.org/news-data/newsml.xml
+  - id: paneron-org
+    name: Paneron
+    url: https://www.paneron.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.paneron.org/news-data/newsml.xml
+  - id: capsium-org
+    name: Capsium
+    url: https://www.capsium.org
+    type: product
+    news_path: /blog/
+    newsml: https://www.capsium.org/news-data/newsml.xml
+  - id: omnizip-org
+    name: Omnizip
+    url: https://www.omnizip.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.omnizip.org/news-data/newsml.xml
+  - id: metfont-org
+    name: MetFont
+    url: https://metfont.github.io
+    type: project
+    news_path: /blog/
+    newsml: https://metfont.github.io/news-data/newsml.xml
+  - id: essenfont-org
+    name: Essenfont
+    url: https://www.essenfont.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.essenfont.org/news-data/newsml.xml
+  - id: ukiryu-com
+    name: Ukiryu
+    url: https://www.ukiryu.com
+    type: project
+    news_path: /blog/
+    newsml: https://www.ukiryu.com/news-data/newsml.xml
+  - id: kotoshu-org
+    name: Kotoshu
+    url: https://www.kotoshu.org
+    type: product
+    news_path: /blog/
+    newsml: https://www.kotoshu.org/news-data/newsml.xml
+  - id: parsanol-org
+    name: Parsanol
+    url: https://www.parsanol.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.parsanol.org/news-data/newsml.xml
+  - id: unidpp-org
+    name: Unidpp
+    url: https://www.unidpp.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.unidpp.org/news-data/newsml.xml
