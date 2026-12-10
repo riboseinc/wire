@@ -233,3 +233,9 @@ sites:
     type: project
     news_path: /blog/
     newsml: https://www.unidpp.org/news-data/newsml.xml
+  - id: eikogram-org
+    name: Eikogram
+    url: https://eikogram.org
+    type: project
+    news_path: /blog/
+    newsml: https://eikogram.org/news-data/newsml.xml
