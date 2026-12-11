@@ -239,3 +239,9 @@ sites:
     type: project
     news_path: /blog/
     newsml: https://eikogram.org/news-data/newsml.xml
+  - id: geolexica-org
+    name: Geolexica
+    url: https://www.geolexica.org
+    type: project
+    news_path: /news/
+    newsml: https://www.geolexica.org/news-data/newsml.xml
