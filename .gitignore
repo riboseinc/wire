@@ -4,4 +4,7 @@
 /.wire-cache/
 node_modules/
 *.gem
+*.key
+*.pem
+!*.pub
 .DS_Store
