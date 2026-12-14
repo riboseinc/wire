@@ -1,4 +1,37 @@
 {
   "uri": "https://news.ribose.com",
-  "items": []
+  "items": [
+    {
+      "uri": "https://www.ribose.com/news/ribose-wire-format/",
+      "type": "text",
+      "headline": "Ribose introduces an interoperable news wire format (corrected)",
+      "description": "Ribose launches news wire format",
+      "language": "en",
+      "by": "Ribose",
+      "version": 2,
+      "status": "corrected",
+      "supersedes": "urn:ribose:news:2026-09-02:ribose-wire-format",
+      "superseded": false,
+      "versioncreated": "2026-09-02T14:00:00+08:00",
+      "subjectcodes": [
+        "ribose:milestone"
+      ]
+    },
+    {
+      "uri": "https://www.ribose.com/news/ribose-wire-format/",
+      "type": "text",
+      "headline": "Ribose introduces an interoperable news wire format",
+      "description": "Ribose launches news wire format",
+      "language": "en",
+      "by": "Ribose",
+      "version": 1,
+      "status": "published",
+      "superseded": true,
+      "supersededBy": "articles/2026-09-02-ribose-wire-format/2/",
+      "versioncreated": "2026-08-30T12:00:00+08:00",
+      "subjectcodes": [
+        "ribose:milestone"
+      ]
+    }
+  ]
 }

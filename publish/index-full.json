@@ -1,4 +1,93 @@
 {
-  "generatedAt": "2026-08-31T19:14:40+02:00",
-  "articles": []
+  "generatedAt": "2026-12-14T16:38:09+08:00",
+  "articles": [
+    {
+      "id": "urn:ribose:news:2026-09-02:ribose-wire-format",
+      "version": 2,
+      "status": "corrected",
+      "supersedes": "urn:ribose:news:2026-09-02:ribose-wire-format",
+      "superseded": false,
+      "headline": "Ribose introduces an interoperable news wire format (corrected)",
+      "subheadline": "Wire-service semantics on an open document model, replacing build-time git federation across the Ribose site network",
+      "language": "en",
+      "originSite": "ribose-com",
+      "canonical": "https://www.ribose.com/news/ribose-wire-format/",
+      "distribution": [
+        "ribose-com",
+        "metanorma-org",
+        "lutaml",
+        "pubid-com"
+      ],
+      "path": "articles/2026-09-02-ribose-wire-format/2/",
+      "published": "2026-09-02T14:00:00+08:00",
+      "subjects": [
+        "milestone"
+      ],
+      "bodyAdoc": "= Ribose introduces an interoperable news wire format (corrected)\n\nRibose today announced a common news interchange format for its network\nof technology sites, replacing build-time git federation with a\nwire-service model.\n\n== Correction\n\nThis version corrects the dateline and clarifies that sites consume\nstatic HTTPS wire bundles filtered by each article's `distribution`\nlist with canonical attribution to the origin site.\n\n== Why a wire\n\nThe previous approach cloned peer site repositories at build time,\ncoupling every build to repository infrastructure operations. The wire\ndecouples authoring from distribution:\n\n* Articles are defined once, in an envelope of wire-service metadata\n  with encapsulated media and links.\n* Sites read a published bundle over HTTPS; nothing clones anything.\n* The story body is markup, profiled against the BasicDocument `news`\n  profile; rendered HTML never travels the wire.\n\n== What ships in an item\n\nEvery item carries headline variants, dateline, embargo, language\neditions, media with alt text and credits, press contacts, rights, and\nintegrity values.\n",
+      "authors": [
+        {
+          "name": "Ribose",
+          "email": "open.source@ribose.com",
+          "organization": "Ribose"
+        }
+      ],
+      "media": [
+        {
+          "id": "hero",
+          "href": "media/hero.svg",
+          "credit": "Ribose",
+          "alt": "Stylized wire diagram of the Ribose news network"
+        }
+      ],
+      "dateline": {
+        "place": "Hong Kong",
+        "country": "HK",
+        "date": "2026-09-02T14:00:00+08:00"
+      }
+    },
+    {
+      "id": "urn:ribose:news:2026-09-02:ribose-wire-format",
+      "version": 1,
+      "status": "published",
+      "superseded": true,
+      "supersededBy": "articles/2026-09-02-ribose-wire-format/2/",
+      "headline": "Ribose introduces an interoperable news wire format",
+      "subheadline": "Wire-service semantics on an open document model, ending build-time git federation across the site network",
+      "language": "en",
+      "originSite": "ribose-com",
+      "canonical": "https://www.ribose.com/news/ribose-wire-format/",
+      "distribution": [
+        "ribose-com",
+        "metanorma-org",
+        "lutaml",
+        "pubid-com"
+      ],
+      "path": "articles/2026-09-02-ribose-wire-format/1/",
+      "published": "2026-08-30T18:00:00+08:00",
+      "subjects": [
+        "milestone"
+      ],
+      "bodyAdoc": "= Ribose introduces an interoperable news wire format\n\nRibose today announced a common news interchange format for its network\nof technology sites, replacing build-time git federation with a\nwire-service model.\n\n\n== Why a wire\n\nThe previous approach cloned peer site repositories at build time,\ncoupling every build to repository infrastructure operations. The wire\ndecouples authoring from distribution:\n\n* Articles are defined once, in an envelope of wire-service metadata\n  with encapsulated media and links.\n* Sites read a published bundle over HTTP; nothing clones anything.\n* The story body is markup, profiled against the BasicDocument `news`\n  profile; rendered HTML never travels the wire.\n\n== What ships in an item\n\nEvery item carries headline variants, dateline, embargo, language\neditions, media with alt text and credits, press contacts, rights, and\nintegrity values.\n\n////\nBody must conform to profiles/news.yaml. Amendment constructs are\nexcluded; every section carries content.\n////\n",
+      "authors": [
+        {
+          "name": "Ribose",
+          "email": "open.source@ribose.com",
+          "organization": "Ribose"
+        }
+      ],
+      "media": [
+        {
+          "id": "hero",
+          "href": "media/hero.svg",
+          "credit": "Ribose",
+          "alt": "Stylized wire diagram of the Ribose news network"
+        }
+      ],
+      "dateline": {
+        "place": "Hong Kong",
+        "country": "HK",
+        "date": "2026-09-01T09:00:00+08:00"
+      }
+    }
+  ]
 }

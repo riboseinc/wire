@@ -69,11 +69,11 @@ module Wire
           language: item.language,
           origin_site: item.origin.site,
           canonical: item.origin.canonical,
-          distribution: item.distribution,
+          distribution: Array(item.distribution),
           path: "articles/#{UrnPath.call(item.id)}/#{item.version}/",
-          published: item.timestamps&.published,
-          subjects: item.subjects,
-          topics: item.topics
+          published: item.timestamps&.published || item.embargo || item.timestamps&.updated || item.timestamps&.created,
+          subjects: Array(item.subjects),
+          topics: Array(item.topics)
         )
       end
     end

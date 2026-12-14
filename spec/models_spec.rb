@@ -8,7 +8,7 @@ RSpec.describe Wire::Models::NewsItem do
   it "loads the sample envelope" do
     expect(item.id).to eq("urn:ribose:news:2026-09-02:ribose-wire-format")
     expect(item.version).to eq(1)
-    expect(item.status).to eq("draft")
+    expect(item.status).to eq("published")
     expect(item.plain_headline).to include("interoperable news")
     expect(item.language).to eq("en")
     expect(item.origin.site).to eq("ribose-com")

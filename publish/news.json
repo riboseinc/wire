@@ -1,4 +1,49 @@
 {
-  "generatedAt": "2026-08-31T19:14:40+02:00",
-  "articles": []
+  "generatedAt": "2026-12-14T16:38:09+08:00",
+  "articles": [
+    {
+      "id": "urn:ribose:news:2026-09-02:ribose-wire-format",
+      "version": 2,
+      "status": "corrected",
+      "supersedes": "urn:ribose:news:2026-09-02:ribose-wire-format",
+      "superseded": false,
+      "headline": "Ribose introduces an interoperable news wire format (corrected)",
+      "language": "en",
+      "originSite": "ribose-com",
+      "canonical": "https://www.ribose.com/news/ribose-wire-format/",
+      "distribution": [
+        "ribose-com",
+        "metanorma-org",
+        "lutaml",
+        "pubid-com"
+      ],
+      "path": "articles/2026-09-02-ribose-wire-format/2/",
+      "published": "2026-09-02T14:00:00+08:00",
+      "subjects": [
+        "milestone"
+      ]
+    },
+    {
+      "id": "urn:ribose:news:2026-09-02:ribose-wire-format",
+      "version": 1,
+      "status": "published",
+      "superseded": true,
+      "supersededBy": "articles/2026-09-02-ribose-wire-format/2/",
+      "headline": "Ribose introduces an interoperable news wire format",
+      "language": "en",
+      "originSite": "ribose-com",
+      "canonical": "https://www.ribose.com/news/ribose-wire-format/",
+      "distribution": [
+        "ribose-com",
+        "metanorma-org",
+        "lutaml",
+        "pubid-com"
+      ],
+      "path": "articles/2026-09-02-ribose-wire-format/1/",
+      "published": "2026-08-30T18:00:00+08:00",
+      "subjects": [
+        "milestone"
+      ]
+    }
+  ]
 }

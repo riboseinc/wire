@@ -20,18 +20,19 @@ module Wire
         "U" => "unmerged"
       }.freeze
 
-      attr_reader :repo_root, :items_dir, :base_ref
+      attr_reader :repo_root, :items_dir, :base_ref, :now
 
-      def initialize(repo_root: Dir.pwd, items_dir: "items", base_ref: "origin/main")
+      def initialize(repo_root: Dir.pwd, items_dir: "items", base_ref: "origin/main", now: Time.now)
         @repo_root = File.expand_path(repo_root)
         @items_dir = normalize_items_dir(items_dir)
         @base_ref = base_ref
+        @now = now
       end
 
       def call
         item_yaml_paths_at_base.flat_map do |yaml_path|
           item = load_item_at_base(yaml_path)
-          next [] unless item.public?
+          next [] unless immutable?(item)
 
           dir = File.dirname(yaml_path)
           violations_for_dir(item, dir)
@@ -39,6 +40,10 @@ module Wire
       end
 
       private
+
+      def immutable?(item)
+        item.public? || item.eligible_at?(now)
+      end
 
       def normalize_items_dir(dir)
         expanded = File.expand_path(dir, repo_root)
