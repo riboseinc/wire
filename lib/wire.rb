@@ -10,5 +10,6 @@ module Wire
   autoload :ItemLoader, "wire/item_loader"
   autoload :Validation, "wire/validation"
   autoload :Publish, "wire/publish"
+  autoload :Immutability, "wire/immutability"
   autoload :CLI, "wire/cli"
 end
