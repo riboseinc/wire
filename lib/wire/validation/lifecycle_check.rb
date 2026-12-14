@@ -17,8 +17,12 @@ module Wire
           out << add(item.id, "published timestamp required for status #{item.status}")
         end
 
-        if item.status == "corrected" && item.supersedes.nil?
-          out << add(item.id, "supersedes required for status corrected")
+        if %w[corrected retracted].include?(item.status) && item.supersedes.to_s.empty?
+          out << add(item.id, "supersedes required for status #{item.status}")
+        end
+
+        if !item.supersedes.to_s.empty? && item.version.to_i < 2
+          out << add(item.id, "supersedes not allowed on version 1 (requires version >= 2)")
         end
 
         out << add(item.id, "version must be a positive integer") unless item.version.to_i >= 1
