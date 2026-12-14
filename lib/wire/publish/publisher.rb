@@ -23,6 +23,7 @@ module Wire
         FileUtils.rm_rf(output_dir)
         FileUtils.mkdir_p(output_dir)
         entries = eligible.map { |record| publish_article(record) }
+        mark_superseded!(entries)
         write_index(entries)
         write_index_full(entries)
         write_feeds(entries)
@@ -34,7 +35,23 @@ module Wire
       private
 
       def eligible?(item)
-        item.public? && (item.embargo.nil? || item.embargo <= now)
+        item.eligible_at?(now)
+      end
+
+      def mark_superseded!(entries)
+        entries.each do |entry|
+          superseding = entries.select do |other|
+            next false if other.equal?(entry)
+
+            (other.supersedes == entry.id && (other.id != entry.id || other.version > entry.version)) ||
+              (other.id == entry.id && other.version > entry.version)
+          end
+          next if superseding.empty?
+
+          successor = superseding.min_by(&:version)
+          entry.superseded = true
+          entry.superseded_by = successor.path
+        end
       end
 
       def publish_article(record)
@@ -64,7 +81,9 @@ module Wire
         articles = entries.map do |entry|
           item = load_entry_item(entry)
           body = File.read(File.join(output_dir, entry.path, "body.adoc"))
-          FullEntry.from_item(item, body).to_json
+          FullEntry.from_item(item, body,
+                              superseded: entry.superseded,
+                              superseded_by: entry.superseded_by).to_json
         end
         index = { "generatedAt" => now.iso8601,
                   "articles" => JSON.parse(articles.join(",").then { |a| "[#{a}]" }) }
@@ -74,8 +93,9 @@ module Wire
       def write_feeds(entries)
         items = entries.map { |entry| load_entry_item(entry) }
         ninjs = { "uri" => @base_url,
-                  "items" => JSON.parse("[" + items.map do |item|
-                    NinjsItem.from_item(item, @base_url).to_json
+                  "items" => JSON.parse("[" + entries.map do |entry|
+                    NinjsItem.from_item(load_entry_item(entry), @base_url,
+                                        superseded: entry.superseded).to_json
                   end.join(",") + "]") }
         File.write(File.join(output_dir, "feed.json"), JSON.pretty_generate(ninjs))
         File.write(File.join(output_dir, "feed.xml"),
@@ -87,7 +107,7 @@ module Wire
 
       def load_entry_item(entry)
         @item_cache ||= {}
-        @item_cache[entry.id] ||= Models::NewsItem.from_yaml(
+        @item_cache[entry.path] ||= Models::NewsItem.from_yaml(
           File.read(File.join(output_dir, entry.path, "item.yaml"))
         )
       end

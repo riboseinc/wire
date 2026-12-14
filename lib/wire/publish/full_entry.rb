@@ -27,11 +27,15 @@ module Wire
       attribute :id, :string
       attribute :version, :integer
       attribute :status, :string
+      attribute :supersedes, :string
+      attribute :superseded, :boolean, default: -> { false }
+      attribute :superseded_by, :string
       attribute :headline, :string
       attribute :subheadline, :string
       attribute :language, :string
       attribute :origin_site, :string
       attribute :canonical, :string
+      attribute :distribution, :string, collection: true
       attribute :path, :string
       attribute :published, :date_time
       attribute :subjects, :string, collection: true
@@ -45,11 +49,15 @@ module Wire
         map :id, to: :id
         map :version, to: :version
         map :status, to: :status
+        map :supersedes, to: :supersedes
+        map :superseded, to: :superseded, render_default: true
+        map "supersededBy", to: :superseded_by
         map :headline, to: :headline
         map "subheadline", to: :subheadline
         map :language, to: :language
         map "originSite", to: :origin_site
         map :canonical, to: :canonical
+        map :distribution, to: :distribution
         map :path, to: :path
         map :published, to: :published
         map :subjects, to: :subjects
@@ -60,17 +68,21 @@ module Wire
         map :dateline, to: :dateline
       end
 
-      def self.from_item(item, body_adoc)
-        entry = IndexEntry.from_item(item)
+      def self.from_item(item, body_adoc, superseded: false, superseded_by: nil)
+        entry = IndexEntry.from_item(item, superseded: superseded, superseded_by: superseded_by)
         new(
           id: entry.id,
           version: entry.version,
           status: entry.status,
+          supersedes: entry.supersedes,
+          superseded: entry.superseded,
+          superseded_by: entry.superseded_by,
           headline: entry.headline,
           subheadline: item.subheadline&.content,
           language: entry.language,
           origin_site: entry.origin_site,
           canonical: entry.canonical,
+          distribution: entry.distribution,
           path: entry.path,
           published: entry.published,
           subjects: entry.subjects,
