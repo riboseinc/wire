@@ -31,7 +31,7 @@ module Wire
                  title: escape(e.headline),
                  id: escape("#{e.canonical}#v#{e.version}"),
                  href: escape(e.canonical),
-                 updated: e.published,
+                 updated: escape(e.published || updated),
                  metadata: entry_metadata(e))
         end.join("\n  ")
         format(TEMPLATE, title: escape(title), id: escape(id),
@@ -49,7 +49,12 @@ module Wire
       end
 
       def self.escape(text)
-        text.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;")
+        text.to_s
+            .gsub("&", "&amp;")
+            .gsub("<", "&lt;")
+            .gsub(">", "&gt;")
+            .gsub('"', "&quot;")
+            .gsub("'", "&apos;")
       end
     end
   end

@@ -12,18 +12,15 @@ module Wire
       EXCLUDED_PATTERNS = {
         "AmendBlock" => [
           /^\s*\[amend(?:[\s,\]]|$)/i,
-          /^\s*amend::/i,
-          /\bAmendBlock\b/
+          /^\s*amend::/i
         ].freeze,
         "NewContentBlock" => [
           /^\s*\[new[_-]content(?:[\s,\]]|$)/i,
-          /^\s*new[_-]content::/i,
-          /\bNewContentBlock\b/
+          /^\s*new[_-]content::/i
         ].freeze,
         "ReferenceToVariable" => [
           /^\s*(?:var|variable|reference_to_variable)::/i,
-          /^\s*\[(?:var|variable|reference_to_variable)(?:[\s,\]]|$)/i,
-          /\bReferenceToVariable\b/
+          /^\s*\[(?:var|variable|reference_to_variable)(?:[\s,\]]|$)/i
         ].freeze
       }.freeze
 
@@ -57,13 +54,25 @@ module Wire
 
       def strip_comments(content)
         in_block_comment = false
+        in_verbatim_block = nil
         content.lines.each_with_object([]) do |line, kept|
-          if line.strip == "////"
+          stripped = line.strip
+          if in_verbatim_block
+            in_verbatim_block = nil if stripped == in_verbatim_block
+            next
+          end
+          if stripped == "////"
             in_block_comment = !in_block_comment
             next
           end
           next if in_block_comment
           next if line.match?(/^\s*\/\/(?!\/)/)
+
+          if stripped == "----" || stripped == "...."
+            in_verbatim_block = stripped
+            kept << line
+            next
+          end
 
           kept << line
         end

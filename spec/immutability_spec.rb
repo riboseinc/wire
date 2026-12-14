@@ -18,13 +18,14 @@ RSpec.describe Wire::Immutability::Checker do
     git!(repo, "config", "user.email", "test@example.com")
   end
 
-  def write_item(repo, rel_dir, status:, version: 1, supersedes: nil)
+  def write_item(repo, rel_dir, status:, version: 1, supersedes: nil, embargo: nil)
     dir = File.join(repo, rel_dir)
     FileUtils.mkdir_p(dir)
     item = Wire::Models::NewsItem.from_yaml(File.read(File.join(sample_dir, "item.yaml")))
     item.status = status
     item.version = version
     item.supersedes = supersedes
+    item.embargo = embargo
     File.write(File.join(dir, "item.yaml"), item.to_yaml)
     FileUtils.cp(File.join(sample_dir, "body.adoc"), dir)
     FileUtils.cp_r(File.join(sample_dir, "media"), dir)
@@ -168,6 +169,34 @@ RSpec.describe Wire::Immutability::Checker do
       )
       expect(status.exitstatus).to eq(1)
       expect(stdout).to include("items/2026/09/story-v1/body.adoc")
+
+      _stdout, stderr, status = Open3.capture3(
+        "bundle", "exec", exe, "verify-immutability",
+        "--base", "refs/heads/does-not-exist", "--items", "items", "--repo", repo
+      )
+      expect(status.exitstatus).to eq(1)
+      expect(stderr).to include("immutability check error:")
+    end
+  end
+
+  it "treats a scheduled item whose embargo has passed as immutable" do
+    Dir.mktmpdir do |repo|
+      init_repo(repo)
+      write_item(repo, "items/2026/09/story-scheduled", status: "scheduled", version: 1,
+                 embargo: Time.parse("2026-09-01T09:00:00+08:00"))
+      commit_all(repo, "schedule item")
+
+      File.write(File.join(repo, "items/2026/09/story-scheduled/body.adoc"), "tampered after embargo\n")
+
+      before_embargo = described_class.new(
+        repo_root: repo, base_ref: "HEAD", now: Time.parse("2026-09-01T08:00:00+08:00")
+      ).call
+      expect(before_embargo).to be_empty
+
+      after_embargo = described_class.new(
+        repo_root: repo, base_ref: "HEAD", now: Time.parse("2026-09-01T10:00:00+08:00")
+      ).call
+      expect(after_embargo.map(&:path)).to eq(["items/2026/09/story-scheduled/body.adoc"])
     end
   end
 end

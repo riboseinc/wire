@@ -61,7 +61,7 @@ module Wire
         FileUtils.mkdir_p(dir)
         FileUtils.cp(record.envelope_path, File.join(dir, "item.yaml"))
         FileUtils.cp(record.body_path, File.join(dir, "body.adoc"))
-        item.media.each do |asset|
+        Array(item.media).each do |asset|
           src = record.media_path(asset)
           FileUtils.mkdir_p(File.dirname(File.join(dir, asset.href)))
           FileUtils.cp(src, File.join(dir, asset.href))
@@ -95,7 +95,8 @@ module Wire
         ninjs = { "uri" => @base_url,
                   "items" => JSON.parse("[" + entries.map do |entry|
                     NinjsItem.from_item(load_entry_item(entry), @base_url,
-                                        superseded: entry.superseded).to_json
+                                        superseded: entry.superseded,
+                                        superseded_by: entry.superseded_by).to_json
                   end.join(",") + "]") }
         File.write(File.join(output_dir, "feed.json"), JSON.pretty_generate(ninjs))
         File.write(File.join(output_dir, "feed.xml"),

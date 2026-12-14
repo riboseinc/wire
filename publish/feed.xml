@@ -2,6 +2,26 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Ribose News</title>
   <id>https://news.ribose.com/feed.xml</id>
-  <updated>2026-08-31T19:14:40+02:00</updated>
-  
+  <updated>2026-12-14T16:38:09+08:00</updated>
+  <entry>
+  <title>Ribose introduces an interoperable news wire format (corrected)</title>
+  <id>https://www.ribose.com/news/ribose-wire-format/#v2</id>
+  <link href="https://www.ribose.com/news/ribose-wire-format/" rel="alternate"/>
+  <updated>2026-09-02T14:00:00+08:00</updated>
+  <category term="corrected"/>
+    <category scheme="https://ribose.com/ns/wire/version" term="2"/>
+    <link rel="predecessor-version" href="urn:ribose:news:2026-09-02:ribose-wire-format"/>
+</entry>
+
+  <entry>
+  <title>Ribose introduces an interoperable news wire format</title>
+  <id>https://www.ribose.com/news/ribose-wire-format/#v1</id>
+  <link href="https://www.ribose.com/news/ribose-wire-format/" rel="alternate"/>
+  <updated>2026-08-30T18:00:00+08:00</updated>
+  <category term="published"/>
+    <category scheme="https://ribose.com/ns/wire/version" term="1"/>
+    <category term="superseded"/>
+    <link rel="successor-version" href="articles/2026-09-02-ribose-wire-format/2/"/>
+</entry>
+
 </feed>

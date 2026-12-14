@@ -57,11 +57,16 @@ module Wire
         o.on("--items DIR") { |d| options[:items] = d }
         o.on("--repo DIR") { |d| options[:repo] = d }
       end.parse(argv)
-      violations = Immutability::Checker.new(
-        repo_root: File.expand_path(options[:repo]),
-        items_dir: options[:items],
-        base_ref: options[:base]
-      ).call
+      begin
+        violations = Immutability::Checker.new(
+          repo_root: File.expand_path(options[:repo]),
+          items_dir: options[:items],
+          base_ref: options[:base]
+        ).call
+      rescue Immutability::Error => e
+        warn "immutability check error: #{e.message}"
+        exit 1
+      end
       if violations.empty?
         puts "OK: no published versions modified since #{options[:base]}"
       else

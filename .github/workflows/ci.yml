@@ -20,7 +20,7 @@ jobs:
           ruby-version: "3.3"
           bundler-cache: true
       - name: Run specs
-        run: bundle exec rspec
+        run: bundle exec rspec --format documentation
       - name: Validate items
         run: bundle exec exe/wire validate --items items
       - name: Verify immutability (pull request)
@@ -32,17 +32,56 @@ jobs:
           if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
             bundle exec exe/wire verify-immutability --base HEAD~1
           fi
+      - name: Demonstrate tamper check fails on silent modification
+        run: |
+          ruby -ropen3 -rtmpdir -rfileutils -e '
+            Dir.mktmpdir do |tmp|
+              FileUtils.cp_r("items", File.join(tmp, "items"))
+              Open3.capture3("git", "init", chdir: tmp)
+              Open3.capture3("git", "config", "user.email", "ci@ribose.com", chdir: tmp)
+              Open3.capture3("git", "config", "user.name", "CI", chdir: tmp)
+              Open3.capture3("git", "add", ".", chdir: tmp)
+              Open3.capture3("git", "commit", "-m", "base", chdir: tmp)
+              target = File.join(tmp, "items/2026/09/ribose-wire-format/body.adoc")
+              File.write(target, File.read(target) + "\nTampered line\n")
+              out, err, status = Open3.capture3(
+                "bundle", "exec", File.expand_path("exe/wire"),
+                "verify-immutability", "--base", "HEAD", "--items", "items", "--repo", tmp
+              )
+              puts out
+              warn err unless err.empty?
+              raise "Expected tamper check to fail (exit 1), got #{status.exitstatus}" unless status.exitstatus == 1
+            end
+          '
       - name: Publish and verify output artifacts
         run: |
           bundle exec exe/wire publish --items items --out /tmp/wire-publish
           ruby -rjson -rrexml/document -e '
-            %w[news.json index-full.json].each do |f|
-              data = JSON.parse(File.read(File.join("/tmp/wire-publish", f)))
-              raise "#{f} articles missing" unless data["articles"].is_a?(Array)
-            end
+            news = JSON.parse(File.read("/tmp/wire-publish/news.json"))
+            full = JSON.parse(File.read("/tmp/wire-publish/index-full.json"))
             feed = JSON.parse(File.read("/tmp/wire-publish/feed.json"))
-            raise "feed.json items missing" unless feed["items"].is_a?(Array)
-            REXML::Document.new(File.read("/tmp/wire-publish/feed.xml"))
+            atom = REXML::Document.new(File.read("/tmp/wire-publish/feed.xml"))
+
+            raise "news.json articles missing" unless news["articles"].is_a?(Array) && !news["articles"].empty?
+            raise "index-full.json articles missing" unless full["articles"].is_a?(Array) && !full["articles"].empty?
+            raise "feed.json items missing" unless feed["items"].is_a?(Array) && !feed["items"].empty?
+
+            v1 = news["articles"].find { |a| a["version"] == 1 }
+            v2 = news["articles"].find { |a| a["version"] == 2 }
+            raise "expected v1 and v2 in news.json" unless v1 && v2
+            raise "expected v2 supersedes v1" unless v2["supersedes"] == v1["id"]
+            raise "expected v1 marked superseded" unless v1["superseded"] == true
+
+            f_v1 = feed["items"].find { |a| a["version"] == 1 }
+            f_v2 = feed["items"].find { |a| a["version"] == 2 }
+            raise "expected v1 and v2 in feed.json" unless f_v1 && f_v2
+            raise "expected v2 supersedes in feed.json" unless f_v2["supersedes"] == v1["id"]
+            raise "expected v1 superseded in feed.json" unless f_v1["superseded"] == true
+
+            atom_text = atom.to_s
+            raise "expected superseded category in feed.xml" unless atom_text.include?("superseded")
+            raise "expected predecessor-version link in feed.xml" unless atom_text.include?("predecessor-version")
+            puts "OK: verified v1->v2 correction lifecycle across news.json, index-full.json, feed.json, feed.xml"
           '
 
   data:

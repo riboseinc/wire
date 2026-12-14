@@ -234,4 +234,35 @@ RSpec.describe Wire::Validation::Runner do
       end
     end
   end
+
+  it "handles items omitting optional collections without crashing" do
+    item = prepared
+    item.subjects = nil
+    item.media = nil
+    item.links = nil
+    item.distribution = nil
+    Dir.mktmpdir do |tmp|
+      expect(runner.run(stage(tmp, item))).to be_empty
+    end
+  end
+
+  it "does not false-positive on prose mentioning AmendBlock or [amend] inside a listing block" do
+    body = <<~ADOC
+      = Sample story
+
+      == Notes
+
+      This article discusses AmendBlock concepts without using them.
+
+      [source,adoc]
+      ----
+      [amend]
+      example inside listing
+      ----
+    ADOC
+    Dir.mktmpdir do |tmp|
+      records = stage(tmp, prepared, body: body)
+      expect(runner.run(records)).to be_empty
+    end
+  end
 end

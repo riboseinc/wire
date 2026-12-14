@@ -11,11 +11,11 @@ module Wire
         out = []
         out << add(item.id, "status #{item.status.inspect} not in status vocabulary") unless context.status.values.include?(item.status)
 
-        item.subjects.each do |s|
+        Array(item.subjects).each do |s|
           out << add(item.id, "subject #{s.inspect} not in subjects vocabulary") unless context.subjects.values.include?(s)
         end
 
-        item.media.each do |m|
+        Array(item.media).each do |m|
           next if m.role.nil?
 
           unless context.media_roles.values.include?(m.role)
@@ -23,17 +23,17 @@ module Wire
           end
         end
 
-        item.links.each do |l|
+        Array(item.links).each do |l|
           unless context.link_relations.values.include?(l.rel)
             out << add(item.id, "link relation #{l.rel.inspect} not in link-relations vocabulary")
           end
         end
 
-        (item.distribution - [item.origin.site]).each do |site|
+        (Array(item.distribution) - [item.origin&.site]).each do |site|
           out << add(item.id, "distribution site #{site.inspect} not in sites registry") unless context.site_ids.include?(site)
         end
 
-        out << add(item.id, "origin site #{item.origin.site.inspect} not in sites registry") unless context.site_ids.include?(item.origin.site)
+        out << add(item.id, "origin site #{item.origin&.site.inspect} not in sites registry") unless context.site_ids.include?(item.origin&.site)
         out
       end
     end

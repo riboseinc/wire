@@ -88,8 +88,8 @@ module Wire
           subjects: entry.subjects,
           topics: entry.topics,
           body_adoc: body_adoc,
-          authors: item.authors,
-          media: item.media.map { |asset| MediaAssetSummary.from_asset(asset) },
+          authors: Array(item.authors),
+          media: Array(item.media).map { |asset| MediaAssetSummary.from_asset(asset) },
           dateline: item.dateline
         )
       end

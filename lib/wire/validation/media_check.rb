@@ -11,7 +11,7 @@ module Wire
       def violations(record, _context)
         item = record.item
         out = []
-        item.media.each do |asset|
+        Array(item.media).each do |asset|
           path = record.media_path(asset)
           out << add(item.id, "media #{asset.id.inspect} missing file at #{asset.href}") unless File.exist?(path)
 
