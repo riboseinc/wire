@@ -1,0 +1,16 @@
+{
+  "format": "wire-sig/1.0",
+  "algorithm": "ed25519",
+  "signer": "ribose-com",
+  "keyId": "2026-01",
+  "signedAt": "2026-12-14T08:54:22Z",
+  "digests": {
+    "item.yaml": "320cb8c4b8ce36e6b9de9b8f969033d2fc324342d5b16db1eeb706ff479f2e62",
+    "body.adoc": "8dc8578a444d03034a767cfd1a1434c4800d86fcc3577f6ea78a4dd5cd843c28",
+    "media": {
+      "media/hero.svg": "a46e0a8c9265cddb00769733b1a1510b6f6529925cb7759270e6cd5569a12196"
+    },
+    "mediaManifest": "6b44368591a60f1c536264f672b59fc32abef7bc63351f8001dcf34c091875bf"
+  },
+  "signature": "/aBjuGlgIs/crktBmHfBn1cZi59vqG7vLp4bDUwr9mE3n4ZHeznLZYha+76zoVkbEjjC/THcFjg6RcKz9owBBg=="
+}
