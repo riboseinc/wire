@@ -4,10 +4,11 @@
   "description": "News interchange data for the Ribose site network: published wire output and sites registry",
   "exports": {
     ".": "./publish/index-full.json",
+    "./keys": "./publish/keys/index.json",
     "./sites": "./registries/sites.yaml"
   },
   "files": [
-    "publish/index-full.json",
+    "publish/",
     "registries/sites.yaml"
   ],
   "private": false
