@@ -21,6 +21,7 @@ module Wire
           <id>%<id>s</id>
           <link href="%<href>s" rel="alternate"/>
           <updated>%<updated>s</updated>
+          %<metadata>s
         </entry>
       XML
 
@@ -28,12 +29,23 @@ module Wire
         rendered = entries.map do |e|
           format(ENTRY,
                  title: escape(e.headline),
-                 id: escape(e.canonical),
+                 id: escape("#{e.canonical}#v#{e.version}"),
                  href: escape(e.canonical),
-                 updated: e.published)
+                 updated: e.published,
+                 metadata: entry_metadata(e))
         end.join("\n  ")
         format(TEMPLATE, title: escape(title), id: escape(id),
                          updated: updated, entries: rendered)
+      end
+
+      def self.entry_metadata(entry)
+        lines = []
+        lines << %(<category term="#{escape(entry.status)}"/>) if entry.status
+        lines << %(<category scheme="https://ribose.com/ns/wire/version" term="#{escape(entry.version)}"/>) if entry.version
+        lines << %(<category term="superseded"/>) if entry.superseded
+        lines << %(<link rel="predecessor-version" href="#{escape(entry.supersedes)}"/>) if entry.supersedes
+        lines << %(<link rel="successor-version" href="#{escape(entry.superseded_by)}"/>) if entry.superseded_by
+        lines.join("\n    ")
       end
 
       def self.escape(text)

@@ -12,5 +12,6 @@ module Wire
     autoload :AtomFeed, "wire/publish/atom_feed"
     autoload :UrnPath, "wire/publish/urn_path"
     autoload :NewsmlMessage, "wire/publish/newsml_message"
+    autoload :SiteReader, "wire/publish/site_reader"
   end
 end
