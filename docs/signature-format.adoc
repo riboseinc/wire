@@ -1,0 +1,147 @@
+= Ribose Wire Signature Format (`wire-sig/1.0`)
+:toc:
+:toclevels: 3
+
+== Overview
+
+The `wire-sig/1.0` format provides detached cryptographic signatures for published Ribose Wire news item versions.
+Each published version directory (`publish/articles/{urn-path}/{version}/`) carries a `signature.json` file that binds `item.yaml`, `body.adoc`, and every file under `media/` to an origin site's Ed25519 signing key.
+
+Consumers (such as `www.ribose.com`) can verify provenance and integrity directly from the published artifact directory without access to the source Git repository.
+
+== Cryptographic Primitives
+
+* *Signature algorithm*: `ed25519` (RFC 8032), encoded with standard SPKI PEM for public keys and PKCS#8 PEM for private keys.
+* *Digest algorithm*: SHA-256, lowercase hexadecimal (`64` hex characters).
+* *Signature encoding*: Standard Base64 without line breaks (`Base64.strict_encode64`).
+
+== Key Publication Layout
+
+Public keys are stored in the repository under `keys/` and copied verbatim into `publish/keys/` during publication.
+
+=== Directory Structure
+
+[source]
+----
+keys/
+├── index.json
+└── {site}/
+    └── {key_id}.pub
+----
+
+Published alongside articles:
+
+[source]
+----
+publish/
+└── keys/
+    ├── index.json
+    └── {site}/
+        └── {key_id}.pub
+----
+
+=== `keys/index.json` Schema
+
+[source,json]
+----
+{
+  "keys": [
+    {
+      "site": "ribose-com",
+      "keyId": "2026-01",
+      "algorithm": "ed25519",
+      "path": "keys/ribose-com/2026-01.pub",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----\n"
+    }
+  ]
+}
+----
+
+Each `{key_id}.pub` file contains the matching SPKI PEM public key.
+Private keys are *never* committed to the repository.
+
+== Detached Signature File (`signature.json`)
+
+Each signed article version directory contains `signature.json` beside `item.yaml` and `body.adoc`:
+
+[source,json]
+----
+{
+  "format": "wire-sig/1.0",
+  "algorithm": "ed25519",
+  "signer": "ribose-com",
+  "keyId": "2026-01",
+  "signedAt": "2026-12-14T00:00:00Z",
+  "digests": {
+    "item.yaml": "<sha256-hex>",
+    "body.adoc": "<sha256-hex>",
+    "media": {
+      "media/hero.svg": "<sha256-hex>"
+    },
+    "mediaManifest": "<sha256-hex>"
+  },
+  "signature": "<base64-encoded-ed25519-signature>"
+}
+----
+
+== Canonical Bytes Covered
+
+=== 1. Media Manifest
+
+1. Enumerate all regular files under `media/` in the article version directory using relative paths with POSIX `/` separators (for example, `media/hero.svg`).
+2. Sort the relative paths lexicographically by UTF-8 codepoint order.
+3. Format each entry as `"#{rel_path}\t#{sha256_hex}\n"` (LF line ending) where `sha256_hex` is the lowercase SHA-256 hex digest of the file's raw bytes.
+4. Concatenate the formatted lines into a single UTF-8 string. If no media files exist, the manifest string is empty (`""`).
+5. Compute `mediaManifest` as the SHA-256 hex digest of the manifest string.
+
+=== 2. Canonical Signed Payload
+
+Construct the canonical payload as UTF-8 text with LF (`\n`) line endings and a trailing `\n`:
+
+[source]
+----
+wire-sig/1.0
+signer:<signer>
+keyId:<keyId>
+item.yaml:<sha256_hex of raw item.yaml bytes>
+body.adoc:<sha256_hex of raw body.adoc bytes>
+mediaManifest:<sha256_hex of canonical media manifest>
+----
+
+=== 3. Signature Generation
+
+Sign the exact UTF-8 bytes of the canonical payload with the Ed25519 private key (`private_key.sign(nil, canonical_payload)` in Ruby `OpenSSL::PKey`) and encode the 64-byte raw signature using strict Base64.
+
+== Verification Procedure
+
+Given a published article version directory and a key registry (`publish/keys/`):
+
+1. Check that `signature.json` exists. If absent, report `:unsigned`.
+2. Parse `signature.json` and validate that `format == "wire-sig/1.0"`, `algorithm == "ed25519"`, and required fields (`signer`, `keyId`, `digests`, `signature`) are present.
+3. Recompute raw-byte SHA-256 digests for `item.yaml`, `body.adoc`, and every file currently under `media/`.
+4. Recompute `mediaManifest` from the discovered `media/` files.
+5. Verify that `digests["item.yaml"]`, `digests["body.adoc"]`, `digests["media"]` (exact key and digest match, catching added, removed, or modified media files), and `digests["mediaManifest"]` all match the recomputed values. If any differ, report `:tampered`.
+6. Resolve the public key for `(signer, keyId)` from `keys/index.json` (or `keys/{signer}/{keyId}.pub`). If no matching key is found, report `:unverifiable`.
+7. Reconstruct the canonical payload from `signer`, `keyId`, and the recomputed digests.
+8. Decode `signature` from Base64 and verify it against the canonical payload using the resolved Ed25519 public key (`public_key.verify(nil, sig_bytes, canonical_payload)`).
+   * If verification succeeds, report `:verified`.
+   * If verification fails, report `:tampered`.
+
+== Failure Modes
+
+[cols="1,3"]
+|===
+| Status | Meaning
+
+| `:verified`
+| All digests match and the Ed25519 signature is valid for `(signer, keyId)`.
+
+| `:unsigned`
+| `signature.json` is missing from the article version directory.
+
+| `:tampered`
+| `signature.json` is malformed, any file digest or media manifest mismatches (modified, added, or deleted file), or the cryptographic signature check fails.
+
+| `:unverifiable`
+| The `(signer, keyId)` pair cannot be resolved in the key registry.
+|===
