@@ -88,6 +88,14 @@ module Wire
 
       def public? =
         %w[published corrected retracted].include?(status)
+
+      def eligible_at?(now)
+        return false if status == "draft"
+        return !embargo.nil? && embargo.to_time <= now.to_time if status == "scheduled"
+        return false unless public?
+
+        embargo.nil? || embargo.to_time <= now.to_time
+      end
     end
   end
 end
