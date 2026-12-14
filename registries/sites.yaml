@@ -27,10 +27,10 @@ sites:
     news_path: /news/
   - id: lutaml
     name: LutaML
-    url: https://lutaml.github.io
+    url: https://www.lutaml.org
     type: project
     news_path: /blog/
-    newsml: https://lutaml.github.io/news-data/newsml.xml
+    newsml: https://www.lutaml.org/news-data/newsml.xml
   - id: pubid-com
     name: PubID
     url: https://www.pubid.com
@@ -199,10 +199,10 @@ sites:
     newsml: https://www.omnizip.org/news-data/newsml.xml
   - id: metfont-org
     name: MetFont
-    url: https://metfont.github.io
+    url: https://www.metfont.org
     type: project
     news_path: /blog/
-    newsml: https://metfont.github.io/news-data/newsml.xml
+    newsml: https://www.metfont.org/news-data/newsml.xml
   - id: essenfont-org
     name: Essenfont
     url: https://www.essenfont.org
@@ -235,10 +235,10 @@ sites:
     newsml: https://www.unidpp.org/news-data/newsml.xml
   - id: eikogram-org
     name: Eikogram
-    url: https://eikogram.org
+    url: https://www.eikogram.org
     type: project
     news_path: /blog/
-    newsml: https://eikogram.org/news-data/newsml.xml
+    newsml: https://www.eikogram.org/news-data/newsml.xml
   - id: geolexica-org
     name: Geolexica
     url: https://www.geolexica.org
