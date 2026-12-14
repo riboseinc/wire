@@ -4,18 +4,46 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: '0 * * * *'
 
 jobs:
-  gem:
+  editorial-pipeline:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: ruby/setup-ruby@v1
         with:
           # newsmlg2 (gem dependency) declares required_ruby_version >= 3.3
           ruby-version: "3.3"
           bundler-cache: true
-      - run: bundle exec rspec
+      - name: Run specs
+        run: bundle exec rspec
+      - name: Validate items
+        run: bundle exec exe/wire validate --items items
+      - name: Verify immutability (pull request)
+        if: github.event_name == 'pull_request'
+        run: bundle exec exe/wire verify-immutability --base "origin/${{ github.base_ref }}"
+      - name: Verify immutability (push to main)
+        if: github.event_name == 'push'
+        run: |
+          if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            bundle exec exe/wire verify-immutability --base HEAD~1
+          fi
+      - name: Publish and verify output artifacts
+        run: |
+          bundle exec exe/wire publish --items items --out /tmp/wire-publish
+          ruby -rjson -rrexml/document -e '
+            %w[news.json index-full.json].each do |f|
+              data = JSON.parse(File.read(File.join("/tmp/wire-publish", f)))
+              raise "#{f} articles missing" unless data["articles"].is_a?(Array)
+            end
+            feed = JSON.parse(File.read("/tmp/wire-publish/feed.json"))
+            raise "feed.json items missing" unless feed["items"].is_a?(Array)
+            REXML::Document.new(File.read("/tmp/wire-publish/feed.xml"))
+          '
 
   data:
     runs-on: ubuntu-latest
