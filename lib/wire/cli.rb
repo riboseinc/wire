@@ -50,10 +50,32 @@ module Wire
       result.skipped.each { |id, status| puts "skipped #{id} (#{status})" }
     end
 
+    register("verify-immutability") do |argv|
+      options = { base: "origin/main", items: "items", repo: Dir.pwd }
+      OptionParser.new do |o|
+        o.on("--base REF") { |r| options[:base] = r }
+        o.on("--items DIR") { |d| options[:items] = d }
+        o.on("--repo DIR") { |d| options[:repo] = d }
+      end.parse(argv)
+      violations = Immutability::Checker.new(
+        repo_root: File.expand_path(options[:repo]),
+        items_dir: options[:items],
+        base_ref: options[:base]
+      ).call
+      if violations.empty?
+        puts "OK: no published versions modified since #{options[:base]}"
+      else
+        violations.each { |v| puts "#{v.item_id} (v#{v.version}): #{v.message}" }
+        exit 1
+      end
+    end
+
     def self.run(argv)
       command = argv.shift
       handler = COMMANDS[command]
-      abort "usage: wire {validate|publish} [--items DIR] [--out DIR] [--now TIME]" unless handler
+      usage = "usage: wire {validate|publish|verify-immutability} " \
+              "[--items DIR] [--out DIR] [--now TIME] [--base REF] [--repo DIR]"
+      abort usage unless handler
 
       handler.call(argv)
     end
