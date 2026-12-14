@@ -21,6 +21,8 @@ jobs:
           bundler-cache: true
       - name: Run specs
         run: bundle exec rspec --format documentation
+      - name: Verify all published signatures
+        run: bundle exec ruby scripts/verify-all-signatures.rb --dir publish
       - name: Validate items
         run: bundle exec exe/wire validate --items items
       - name: Verify immutability (pull request)

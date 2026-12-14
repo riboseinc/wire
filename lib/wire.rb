@@ -11,5 +11,6 @@ module Wire
   autoload :Validation, "wire/validation"
   autoload :Publish, "wire/publish"
   autoload :Immutability, "wire/immutability"
+  autoload :Signing, "wire/signing"
   autoload :CLI, "wire/cli"
 end

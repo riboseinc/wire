@@ -1,0 +1,11 @@
+{
+  "keys": [
+    {
+      "site": "ribose-com",
+      "keyId": "2026-01",
+      "algorithm": "ed25519",
+      "path": "keys/ribose-com/2026-01.pub",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAFxGkgpdaV9smJtE/cGgtsMqLIyt0Pk0IGSzcSF8bFJA=\n-----END PUBLIC KEY-----\n"
+    }
+  ]
+}
