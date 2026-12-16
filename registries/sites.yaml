@@ -245,3 +245,15 @@ sites:
     type: project
     news_path: /news/
     newsml: https://www.geolexica.org/news-data/newsml.xml
+  - id: limnium-org
+    name: Limnium
+    url: https://www.limnium.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.limnium.org/news-data/newsml.xml
+  - id: semalume-org
+    name: Semalume
+    url: https://www.semalume.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.semalume.org/news-data/newsml.xml
