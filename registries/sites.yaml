@@ -257,3 +257,33 @@ sites:
     type: project
     news_path: /blog/
     newsml: https://www.semalume.org/news-data/newsml.xml
+  - id: selagraph-org
+    name: Selagraph
+    url: https://www.selagraph.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.selagraph.org/news-data/newsml.xml
+  - id: eikomatrix-org
+    name: Eikomatrix
+    url: https://www.eikomatrix.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.eikomatrix.org/news-data/newsml.xml
+  - id: eikopixel-org
+    name: Eikopixel
+    url: https://www.eikopixel.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.eikopixel.org/news-data/newsml.xml
+  - id: moxml-org
+    name: Moxml
+    url: https://www.moxml.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.moxml.org/news-data/newsml.xml
+  - id: arrolio-org
+    name: Arrolio
+    url: https://www.arrolio.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.arrolio.org/news-data/newsml.xml
