@@ -20,6 +20,6 @@ Gem::Specification.new do |spec|
   spec.executables = ["wire"]
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "lutaml", "~> 0.12.0"
+  spec.add_dependency "lutaml", "~> 0.12.48"
   spec.add_dependency "newsmlg2", ">= 0.1.1"
 end
