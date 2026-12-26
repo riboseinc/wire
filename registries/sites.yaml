@@ -20,11 +20,6 @@ sites:
     url: https://www.primmel.org
     type: product
     news_path: /blog/
-  - id: oimlsmart-org
-    name: OIML SMART
-    url: https://www.oimlsmart.org
-    type: program
-    news_path: /news/
   - id: lutaml
     name: LutaML
     url: https://www.lutaml.org
