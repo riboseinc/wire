@@ -282,3 +282,15 @@ sites:
     type: project
     news_path: /blog/
     newsml: https://www.arrolio.org/news-data/newsml.xml
+  - id: expressir-org
+    name: Expressir
+    url: https://www.expressir.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.expressir.org/news-data/newsml.xml
+  - id: precono-org
+    name: Precono
+    url: https://www.precono.org
+    type: project
+    news_path: /blog/
+    newsml: https://www.precono.org/news-data/newsml.xml
